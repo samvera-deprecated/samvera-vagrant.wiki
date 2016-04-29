@@ -236,6 +236,7 @@ $ mkdir app/presenters
 * perform a search
 * see copyright facet in the sidebar
 
+## acknowledgments
 thanks to justin coyne for great tutorials:
 
 * http://projecthydra.github.io/training/deeper_into_hydra/
