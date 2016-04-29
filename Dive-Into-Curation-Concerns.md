@@ -1,4 +1,3 @@
-### esmé cowles
 ### originally presented at the dc fedora users group, 2016-04-28
 
 ## the hydra/curation concerns stack
