@@ -1,18 +1,25 @@
+This is a guided tour of CurationConcerns, including the built-in functionality
+and the parts that can be customized to add new fields and functionality.
+
 ### originally presented at the dc fedora users group, 2016-04-28
 
 ## the hydra/curation concerns stack
-* AF: provides ActiveRecord-style modeling for Fedora
-* Hydra::PCDM: provides the basic PCDM classes and relationships
-* Hydra::Works: adds Works and FileSets, plus a Swiss Army Knife of repository functionality
-* CurationConcerns: adds a Rails engine, views, controllers, etc.
-* Sufia 7: rebuilding Sufia on top of CurationConcerns, adds dashboards, reporting, and other IR functionality
+CurationConcerns uses a new set of components collaboratively developed by the Hydra community:
+* AF (the core of the traditional Hydra stack) provides ActiveRecord-style modeling for Fedora
+* Hydra::PCDM provides the basic PCDM classes and relationships
+* Hydra::Works adds Works and FileSets, plus a Swiss Army Knife of repository functionality
+* CurationConcerns adds a Rails engine, views, controllers, etc.
+
+* Sufia 7 is rebuilding Sufia on top of CurationConcerns, and adds dashboards, reporting, and other IR functionality
 
 ## a note about solr_wrapper and fcrepo_wrapper
+the curation-concerns-vagrant VM uses solr_wrapper and fcrepo_wrapper instead of a more traditional Tomcat-based setup.
 * standard hydra test/development infrastructure
 * download solr and fcrepo and quickly spin up with minimal config
-* do not use in production: they delete data
+* **do not use in production: they delete data**
 
 ## production infrastructure
+for a production setup, you would have a host of other concerns that are not easily accommodated with solr_wrapper and fcrepo_wrapper.
 * fedora
   * separate machine with tomcat or jetty
   * files on network storage
@@ -49,24 +56,50 @@
   [http://localhost:3000/](http://localhost:3000/)
 
 * demo of unmodified curation concerns
-  * add an object, upload a file
+  * create an account
+    * click Sign In
+    * click create an account
+    * fill out your email and desired password
+    * click Create an account and your account will be created and you will be signed in  
+  * add an object
+    * click the + in the toolbar to get a menu of items you can create
+    * click Create a Book
+    * you can add basic dublin core metadata
+    * you can attach a file 
+    * visibility options including embargo, lease, institutional access
+    * click Create Book button at the bottom
+      * the Book object is created with the properties you added
+      * the file is uploaded
+      * background processing runs FITS, generates derivatives, etc.
+      * once your object is created, see the thumbnail, metadata, you can view the files, etc.
   * search, facet, view, download
+    * search for your object's title
+    * standard Blacklight search results page
+    * some facets configured
 * behind the scenes
   * fedora view of an object: [http://localhost:8984/rest/](http://localhost:8984/rest/)
+    * go to fedora and click on `dev` to see the objects created
+    * objects for your Book, any File(s) you attached, plus more for WebAC access control
+    * search for your newly-created object's ID to see your Book's object
+    * metadata as RDF properties, links to the file with `pcdm:hasMember`
   * solr view of an object: [http://localhost:8983/solr/hydra-development/select](http://localhost:8983/solr/hydra-development/select)
+    * use the solr admin tool or add `?q=id:[your Book's ID]` to the url
+    * see the properties mapped to solr fields
 
 ## customizing curation concerns
 * basic customization
   * adding a property to a model
   * adding to edit and show forms
-* how the framework is organized
+* as we look at how to customize CurationConcerns, explain how the framework is organized
   * models, views, controllers
+    * very common application framework pattern, with models for the core data, views for the user interface, and controllers in the middle handling logic
   * forms, indexers, presenters
+    * address gaps in model-view-controller framework: form objects help building editing forms, indexers/presenters map to/from Solr
 
-## adding a property
+## adding a copyright property
 * model defines the property
 * form wraps the model
-* view provides HTML UI
+* view provides HTML UI for the create/edit form
 
 ## add a property to the Book model
 #### app/models/book.rb
