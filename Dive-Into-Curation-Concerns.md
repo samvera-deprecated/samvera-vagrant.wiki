@@ -9,7 +9,6 @@ CurationConcerns uses a new set of components collaboratively developed by the H
 * Hydra::PCDM provides the basic PCDM classes and relationships
 * Hydra::Works adds Works and FileSets, plus a Swiss Army Knife of repository functionality
 * CurationConcerns adds a Rails engine, views, controllers, etc.
-
 * Sufia 7 is rebuilding Sufia on top of CurationConcerns, and adds dashboards, reporting, and other IR functionality
 
 ## a note about solr_wrapper and fcrepo_wrapper
@@ -82,6 +81,8 @@ for a production setup, you would have a host of other concerns that are not eas
     * objects for your Book, any File(s) you attached, plus more for WebAC access control
     * search for your newly-created object's ID to see your Book's object
     * metadata as RDF properties, links to the file with `pcdm:hasMember`
+    * membership proxies in `members` child container
+    * ordering with ORE Proxies in `list_source` child container
   * solr view of an object: [http://localhost:8983/solr/hydra-development/select](http://localhost:8983/solr/hydra-development/select)
     * use the solr admin tool or add `?q=id:[your Book's ID]` to the url
     * see the properties mapped to solr fields
