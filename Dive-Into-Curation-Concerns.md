@@ -31,7 +31,7 @@ for a production setup, you would have a host of other concerns that are not eas
   * fast disk and/or enough memory to keep index in memory
 
 ## start vagrant environment
-* install dependencies and download the hydra-vagrant environment
+* install the [requirements](https://github.com/projecthydra-labs/hydra-vagrant#requirements) and download the hydra-vagrant environment
 
     https://github.com/projecthydra-labs/hydra-vagrant/archive/cc-1.5.zip
 
