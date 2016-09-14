@@ -1,8 +1,8 @@
 This is a guided tour of CurationConcerns, including the built-in functionality
 and the parts that can be customized to add new fields and functionality.
 
-### originally presented at the dc fedora users group, 2016-04-28
-### updated for hydraconnect 2016-10-03 and eresearch australasia 2016-10-14
+* originally presented at the dc fedora users group, 2016-04-28
+* updated for hydraconnect 2016-10-03 and eresearch australasia 2016-10-14
 
 ## the hydra/curation concerns stack
 CurationConcerns uses a new set of components collaboratively developed by the Hydra community:
