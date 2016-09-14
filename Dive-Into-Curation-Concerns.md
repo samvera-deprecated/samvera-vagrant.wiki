@@ -48,7 +48,7 @@ for a production setup, you would have a host of other concerns that are not eas
     ```
     $ vagrant ssh
     $ cd curation-concerns-demo
-	$ rails s -b 0.0.0.0
+    $ rake demo
     ```
 
 ## stock curation concerns
