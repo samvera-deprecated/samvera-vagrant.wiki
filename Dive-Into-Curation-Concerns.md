@@ -2,6 +2,7 @@ This is a guided tour of CurationConcerns, including the built-in functionality
 and the parts that can be customized to add new fields and functionality.
 
 ### originally presented at the dc fedora users group, 2016-04-28
+### updated for hydraconnect 2016-10-03 and eresearch australasia 2016-10-14
 
 ## the hydra/curation concerns stack
 CurationConcerns uses a new set of components collaboratively developed by the Hydra community:
@@ -30,15 +31,15 @@ for a production setup, you would have a host of other concerns that are not eas
   * fast disk and/or enough memory to keep index in memory
 
 ## start vagrant environment
-* install dependencies and download the curation-concerns-vagrant environment
+* install dependencies and download the hydra-vagrant environment
 
-    https://github.com/escowles/curation-concerns-vagrant/archive/dc-fug-2016-04-28.zip
+    https://github.com/projecthydra-labs/hydra-vagrant/archive/cc-1.5.zip
 
 * start the vagrant environment
 
     ```
-    $ unzip curation-concerns-vagrant-dc-fug-2016-04-28.zip
-    $ cd curation-concerns-vagrant-dc-fug-2016-04-28
+    $ unzip hydra-vagrant-cc-1.5.zip
+    $ cd hydra-vagrant-cc-1.5
     $ vagrant up
     ```
 
