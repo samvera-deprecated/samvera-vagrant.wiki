@@ -56,17 +56,18 @@ for a production setup, you would have a host of other concerns that are not eas
 
 * demo of unmodified curation concerns
   * create an account
-    * click Sign In
-    * click create an account
+    * click `Log In`
+    * click `Sign up`
     * fill out your email and desired password
-    * click Create an account and your account will be created and you will be signed in  
+    * click the `Sign up` button and your account will be created and you will be signed in  
   * add an object
     * click the + in the toolbar to get a menu of items you can create
-    * click Create a Book
-    * you can add basic dublin core metadata
+    * click `New Book`
+    * you can add basic Dublin Core metadata
     * you can attach a file 
     * visibility options including embargo, lease, institutional access
-    * click Create Book button at the bottom
+    * you can select a Creative Commons license for your work
+    * click the `Create Book` button at the bottom
       * the Book object is created with the properties you added
       * the file is uploaded
       * background processing runs FITS, generates derivatives, etc.
