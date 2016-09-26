@@ -33,13 +33,13 @@ for a production setup, you would have a host of other concerns that are not eas
 ## start vagrant environment
 * install the [requirements](https://github.com/projecthydra-labs/hydra-vagrant#requirements) and download the hydra-vagrant environment
 
-    https://github.com/projecthydra-labs/hydra-vagrant/archive/cc-1.5.zip
+    https://github.com/projecthydra-labs/hydra-vagrant/archive/master.zip
 
 * start the vagrant environment
 
     ```
-    $ unzip hydra-vagrant-cc-1.5.zip
-    $ cd hydra-vagrant-cc-1.5
+    $ unzip hydra-vagrant-master.zip
+    $ cd hydra-vagrant-master
     $ vagrant up
     ```
 
