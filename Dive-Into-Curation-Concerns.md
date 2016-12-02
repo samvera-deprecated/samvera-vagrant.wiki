@@ -171,9 +171,7 @@ $ mkdir app/indexers
     include ::CurationConcerns::BasicMetadata
     validates :title, presence: { message: 'Your work must have a title.' }
     property :copyright, predicate: ::RDF::URI('http://www.loc.gov/premis/rdf/v1#hasCopyrightStatus')
-+   def self.indexer
-+     ::BookIndexer
-+   end
++   self.indexer = ::BookIndexer
   end
 ```
 
