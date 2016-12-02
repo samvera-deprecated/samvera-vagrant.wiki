@@ -106,7 +106,7 @@ for a production setup, you would have a host of other concerns that are not eas
 
 ## add a property to the Book model
 #### app/models/book.rb
-```
+```ruby
   class Book < ActiveFedora::Base
     include ::CurationConcerns::WorkBehavior
     include ::CurationConcerns::BasicMetadata
@@ -117,7 +117,7 @@ for a production setup, you would have a host of other concerns that are not eas
 
 ## add the property to the Book form 
 #### app/forms/curation_concerns/book_form.rb
-```
+```ruby
   module CurationConcerns
     class BookForm < CurationConcerns::Forms::WorkForm
       self.model_class = ::Book
@@ -129,7 +129,7 @@ for a production setup, you would have a host of other concerns that are not eas
 
 ## create a custom view for create/edit forms
 #### app/views/curation_concerns/books/_form_additional_information.html.erb
-```
+```erb
 + <fieldset class="optional prompt">
 +   <legend>Additional Information</legend>
 +   <%= f.input :subject,         as: :multi_value, input_html: { class: 'form-control' } %>
@@ -153,7 +153,7 @@ for a production setup, you would have a host of other concerns that are not eas
 ## create a custom indexer
 $ mkdir app/indexers
 #### app/indexers/book_indexer.rb
-```
+```ruby
 + class BookIndexer < CurationConcerns::WorkIndexer
 +   def generate_solr_document
 +     super.tap do |solr_doc|
@@ -165,7 +165,7 @@ $ mkdir app/indexers
 
 ## update the Book model to use the custom indexer
 #### app/models/book.rb
-```
+```ruby
   class Book < ActiveFedora::Base
     include ::CurationConcerns::WorkBehavior
     include ::CurationConcerns::BasicMetadata
@@ -190,7 +190,7 @@ $ mkdir app/indexers
 ## create a custom presenter
 $ mkdir app/presenters
 # app/presenters/book_presenter.rb
-```
+```ruby
 + class BookPresenter < CurationConcerns::WorkShowPresenter
 +   delegate :copyright, to: :solr_document
 + end
@@ -198,7 +198,7 @@ $ mkdir app/presenters
 
 ## map the field in to solr
 #### app/models/solr_document.rb
-```
+```ruby
   ...
 +   def copyright
 +     fetch('copyright_ssm', [])
@@ -208,7 +208,7 @@ $ mkdir app/presenters
 
 ## tell the controller to use the custom presenter
 #### app/controllers/curation_concerns/books_controller.rb
-```
+```ruby
   class CurationConcerns::BooksController < ApplicationController
     include CurationConcerns::CurationConcernController
     self.curation_concern_type = Book
@@ -220,7 +220,7 @@ $ mkdir app/presenters
 
 ## add the property to the show view
 #### app/views/curation_concerns/books/_attribute_rows.html.erb
-```
+```erb
 + <%= presenter.attribute_to_html(:description) %>
 + <%= presenter.attribute_to_html(:creator, catalog_search_link: true ) %>
 + <%= presenter.attribute_to_html(:contributor, label: 'Contributors', catalog_search_link: true) %>
@@ -240,7 +240,7 @@ $ mkdir app/presenters
 
 ## update the indexer to make copyright facetable
 #### app/indexers/book_indexer.rb
-```
+```ruby
   class BookIndexer < CurationConcerns::WorkIndexer
     def generate_solr_document
       super.tap do |solr_doc|
@@ -253,7 +253,7 @@ $ mkdir app/presenters
 
 ## tell the controller to use the facet
 #### app/controllers/catalog_controller.rb
-```
+```ruby
   class CatalogController < ApplicationController
     include CurationConcerns::CatalogController
     configure_blacklight do |config|
@@ -273,7 +273,7 @@ $ mkdir app/presenters
 * see copyright facet in the sidebar
 
 ## acknowledgments
-thanks to justin coyne for great tutorials:
+thanks to Justin Coyne for great tutorials:
 
 * http://projecthydra.github.io/training/deeper_into_hydra/
 * http://jcoyne.github.io/forms_presenters_indexers/
